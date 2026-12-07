@@ -298,7 +298,7 @@ def candidate_window(before: set[int], current: set[int], foreground: int, initi
         return foreground
     if len(fresh) == 1:
         return fresh[0]
-    if not require_new and foreground != initial_foreground and foreground in current and executable_for(foreground) in expected:
+    if not require_new and foreground in current and executable_for(foreground) in expected:
         return foreground
     return None
 
@@ -328,14 +328,14 @@ class WindowPlacement(QObject):
         self.cancelled = False
         self.key = tuple(sorted(self.expected))
         previous = self._active.get(self.key)
-        if previous is not None and previous.bound_window is None:
+        if previous is not None and (previous.bound_window is None or not self.require_new):
             previous.cancel()
         QApplication.instance().aboutToQuit.connect(self.cancel)
 
     def start(self):
         if self.area and self.expected:
             previous = self._active.get(self.key)
-            if previous is not None and previous.bound_window is None:
+            if previous is not None and (previous.bound_window is None or not self.require_new):
                 previous.cancel()
             self._active[self.key] = self
             self.observation = self.native.watch(self.on_event)
@@ -392,8 +392,7 @@ class WindowPlacement(QObject):
             return
         if self.native.user.GetWindowTextLengthW(window_id) <= 0:
             return
-        if window_id in self.before and (self.require_new or self.native.foreground() != window_id
-                                         or window_id == self.initial_foreground):
+        if window_id in self.before and (self.require_new or self.native.foreground() != window_id):
             return
         self.route(window_id)
 

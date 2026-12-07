@@ -37,7 +37,8 @@ installed application, or folder, without using a large launcher window.
 - Install and verify on this computer first. The user has authorized publication under
   wclee-k on GitHub with the MIT license, source, screenshots, bilingual guides and Windows release assets.
   Notebook testing is pending and will be performed separately using the setup file.
-- Launch additional supported app/browser windows on the invoking monitor; leave existing windows in place.
+- Launch additional browser/Calculator windows on the invoking monitor and leave their earlier windows in place.
+  Native apps that reuse one window, such as Gemini, move that activated window to the invoking monitor.
 - Register in Start by default; offer an optional desktop shortcut during setup.
 
 ## Operating context

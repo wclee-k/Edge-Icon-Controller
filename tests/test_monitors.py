@@ -156,7 +156,48 @@ class MonitorTests(unittest.TestCase):
                         native.shell_open.assert_called_once_with(str(path), 123)
                         native.place.assert_not_called()
                         native.activate.assert_not_called()
-                        self.assertTrue(placement.call_args.kwargs["require_new"])
+                        self.assertFalse(placement.call_args.kwargs["require_new"])
+
+    def test_installed_single_window_apps_allow_invoked_window_to_follow_the_dock(self):
+        from edgedock.platform import launch_entry
+        with patch("edgedock.platform.WindowPlacement") as placement:
+            launch_entry(Entry("Desktop app", "Vendor.App_123!App", "installed", "installed"), source_window=123)
+            self.assertFalse(placement.call_args.kwargs["require_new"])
+            placement.return_value.native.shell_open.assert_called_once_with("shell:AppsFolder\\Vendor.App_123!App", 123)
+
+    def test_new_app_window_takes_priority_over_an_activated_existing_window(self):
+        identities = {1: "app.exe", 2: "app.exe"}
+        self.assertEqual(candidate_window({1}, {1, 2}, 1, 99, identities.get, {"app.exe"}, require_new=False), 2)
+
+    def test_single_window_app_can_follow_even_if_it_was_already_foreground(self):
+        identities = {1: "app.exe"}
+        self.assertEqual(candidate_window({1}, {1}, 1, 1, identities.get, {"app.exe"}, require_new=False), 1)
+        self.assertIsNone(candidate_window({1}, {1}, 1, 1, identities.get, {"app.exe"}, require_new=True))
+
+    def test_latest_reused_app_request_releases_the_previous_bound_observer(self):
+        from edgedock.placement import WindowPlacement
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance() or QApplication([])
+        native = Mock()
+        native.work_area.return_value = WorkArea(0, 0, 1920, 1040)
+        native.windows.return_value = {1}
+        native.foreground.return_value = 1
+        native.executable.return_value = "app.exe"
+        native.user.IsWindowVisible.return_value = True
+        native.user.GetWindowTextLengthW.return_value = 4
+        first = WindowPlacement(123, {"app.exe"}, require_new=False, native=native)
+        first.start()
+        first.on_event(1, 3)
+        self.assertEqual(first.bound_window, 1)
+        second = WindowPlacement(456, {"app.exe"}, require_new=False, native=native)
+        try:
+            self.assertTrue(first.cancelled)
+            second.start()
+            second.on_event(1, 3)
+            self.assertEqual(second.bound_window, 1)
+        finally:
+            first.cancel()
+            second.cancel()
 
     def test_hidden_new_window_is_positioned_before_its_show_event(self):
         from edgedock.placement import WindowPlacement

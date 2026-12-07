@@ -7,7 +7,7 @@
 Install the supplied Edge Icon Controller test candidate on the notebook, verify it with the actual notebook/external-display
 configuration, and report reproducible results. Notebook testing is pending; desktop checks are not proof of notebook behavior.
 
-Product: **Edge Icon Controller**, original code MIT, creator **wclee-k**, version **0.1.0**.
+Product: **Edge Icon Controller**, original code MIT, creator **wclee-k**, version **0.1.1**.
 Use the release's SHA-256 file to identify the exact build; multiple local candidates can share this version number.
 
 ## Requirements to preserve
@@ -24,6 +24,7 @@ Use the release's SHA-256 file to identify the exact build; multiple local candi
 - File/link drops are registration by copy. Never move/delete the original. Use native/site icons when available.
 - Hide in place; do not animate the window across a monitor boundary. Keep source-monitor launch routing for supported apps.
 - Do not add global hotkeys/macros or publish a stable release as part of notebook validation.
+- Websites/Calculator open additional windows; single-window native apps such as Gemini move their activated window to the invoking monitor. Never convert a native shortcut to a website automatically.
 
 ## Start here
 
@@ -44,7 +45,7 @@ py -3.12 -m venv .venv
 ```
 
 The installed app does not require Python. The source workflow does. Use a separate `--config` file for development.
-The current desktop baseline is 88 passing automated tests, four-monitor native checks, and a Qt-injected
+The current desktop baseline is 92 passing automated tests, four-monitor native checks, and a Qt-injected
 mouse benchmark of about 170 ms median opening onset. Repeat measurements rather than assuming the same latency.
 
 ## Source map

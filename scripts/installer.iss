@@ -1,5 +1,5 @@
 ; Compile after scripts/build.ps1 with the official Inno Setup compiler.
-#define AppVersion "0.1.0"
+#define AppVersion "0.1.1"
 
 [Setup]
 AppId={{36D75646-F741-4ECB-8738-C65313CB2D0F}

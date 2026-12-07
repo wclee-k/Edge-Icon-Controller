@@ -9,11 +9,11 @@ Created by [wclee-k](https://github.com/wclee-k) · Independent Developer · MIT
 
 [English](README.md) · [한글 사용설명서](docs/USER-GUIDE.ko.md) · [User guide](docs/USER-GUIDE.en.md)
 
-[Windows 설치 파일 다운로드](https://github.com/wclee-k/Edge-Icon-Controller/releases/tag/v0.1.0) · [설치와 첫 설정](docs/GETTING-STARTED.ko.md)
+[Windows 설치 파일 다운로드](https://github.com/wclee-k/Edge-Icon-Controller/releases/tag/v0.1.1) · [설치와 첫 설정](docs/GETTING-STARTED.ko.md)
 
-[한글 PDF 사용설명서](https://github.com/wclee-k/Edge-Icon-Controller/releases/download/v0.1.0/Edge-Icon-Controller-User-Guide.ko.pdf) · [English manual](docs/USER-GUIDE.en.md)
+[한글 PDF 사용설명서](https://github.com/wclee-k/Edge-Icon-Controller/releases/download/v0.1.1/Edge-Icon-Controller-User-Guide.ko.pdf) · [English manual](docs/USER-GUIDE.en.md)
 
-0.1.0은 **노트북 테스트용 미리보기 버전**입니다. 데스크톱 검증은 마쳤으며, 노트북과 외부 모니터 재연결 검증은 진행 예정입니다.
+0.1.1은 **노트북 테스트용 미리보기 버전**입니다. 데스크톱 검증은 마쳤으며, 노트북과 외부 모니터 재연결 검증은 진행 예정입니다.
 
 ![기본 다이얼 모드](docs/dial.png)
 
@@ -48,7 +48,7 @@ Created by [wclee-k](https://github.com/wclee-k) · Independent Developer · MIT
 
 ## Windows에서 사용
 
-Python이 없는 PC에서는 `Edge-Icon-Controller-Setup-0.1.0.exe`로 설치하세요.
+Python이 없는 PC에서는 `Edge-Icon-Controller-Setup-0.1.1.exe`로 설치하세요.
 **시작 메뉴 → Edge Icon Controller**으로 엽니다. 설치 중 선택하면 바탕화면 바로가기도 추가할 수 있습니다.
 ZIP으로도 배포할 수 있습니다. ZIP을 풀고 `EdgeIconController/EdgeIconController.exe`를 실행하세요.
 **폴더 안의 `_internal`도 함께 있어야 합니다.** 첫 실행 때 기본 바로가기 6개가 표시됩니다.
@@ -100,7 +100,8 @@ Windows가 관리자 권한으로 실행 중인 앱에서 일반 권한 앱으�
 사이트는 클릭한 독의 모니터에 별도 브라우저 창으로 엽니다. YouTube와 YouTube Music도 각각 새 창으로 열립니다.
 계산기도 중복으로 열 수 있으며 기존 창은 그대로 둡니다. 새 창마다 위치를 따로 관리하고,
 같은 브라우저를 빠르게 연속 호출할 때는 앞 창이 식별되는 즉시 다음 창을 실행합니다.
-다른 프로그램은 앱 자체의 단일 창 정책이나 Windows의 배치 제한을 따를 수 있습니다.
+Gemini처럼 기존 창 하나를 다시 사용하는 앱은 그 창을 누른 독의 모니터로 옮깁니다.
+새 창을 만드는 앱은 새 창으로 열며, 관리자 권한·전체 화면 앱은 배치를 자체 제어할 수 있습니다.
 
 자동 아이콘은 사이트의 `favicon.ico` 또는 홈페이지의 아이콘 링크를 사용합니다.
 제3자 아이콘 대행 서버와 브라우저 로그인 쿠키는 사용하지 않습니다.
@@ -144,7 +145,7 @@ ISCC.exe scripts\installer.iss
 
 소스, 검사 코드, 실제 화면과 한·영 안내서를 MIT 라이선스로 공개합니다.
 설치 EXE, 포터블 ZIP, 한글 PDF 설명서와 SHA-256 체크섬은
-[Releases](https://github.com/wclee-k/Edge-Icon-Controller/releases/tag/v0.1.0)에서 받을 수 있습니다.
+[Releases](https://github.com/wclee-k/Edge-Icon-Controller/releases/tag/v0.1.1)에서 받을 수 있습니다.
 개인 설정, 아이콘 캐시, `.local`, `.tools`, `.venv`, `build`, `dist`, `tmp`, `output`은 소스에 포함하지 않습니다.
 [데스크톱 검증 결과](docs/VERIFICATION.md)와 [노트북 인계 안내](docs/CODEX-N-HANDOFF.ko.md)에 완료한 검사와 남은 검사를 구분했습니다.
 

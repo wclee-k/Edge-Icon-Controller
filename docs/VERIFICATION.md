@@ -1,4 +1,22 @@
-# Local verification · 2026-12-07
+# Local verification · 2026-12-08
+
+## 0.1.1 final launch checks
+
+- 92 automated tests passed, including already-foreground single-window reuse, preference for a new
+  app window and cancellation of an earlier observer before a repeated reusable-app request.
+- Native Gemini 1.24.1 reused its existing window on each of four monitors, both while visible and
+  after being hidden: eight successful invocations. The first recorded visible Show events after
+  routing were on the invoking monitor. Tests use physical cursor coordinates, matching a real dock click
+  on mixed-DPI screens; logical cursor coordinates are not interchangeable across those screens.
+- Five Calculator windows remained independent. Rapid browser launches stayed independent on the
+  mixed-DPI HDMI and portrait monitors, with first Show events on their requested monitors.
+- Websites and Calculator always request new windows. Native apps can reuse the activated window;
+  only the selected application's window is routed. One reusable-app request supersedes the previous
+  request so two observers cannot pull the same window between monitors.
+- These are native event/geometry checks, not a high-speed camera measurement. Notebook hardware,
+  physical cable reconnection and sleep/resume checks remain pending.
+
+## Earlier 0.1.0 desktop baseline
 
 This records the scope of the local checks, not a certification for every Windows PC.
 

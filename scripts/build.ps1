@@ -24,7 +24,7 @@ try {
             Copy-Item -LiteralPath $_.FullName -Destination dist/EdgeIconController/docs -Force
         }
     }
-    Compress-Archive -Path dist/EdgeIconController -DestinationPath dist/Edge-Icon-Controller-0.1.0-windows-x64.zip -Force
+    Compress-Archive -Path dist/EdgeIconController -DestinationPath dist/Edge-Icon-Controller-0.1.1-windows-x64.zip -Force
 } finally {
     Pop-Location
 }

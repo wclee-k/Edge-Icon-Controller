@@ -71,8 +71,13 @@ def launch_entry(entry: Entry, source_window: int | None = None, *, on_error=Non
                     name = {"chrome_proxy.exe": "chrome.exe", "msedge_proxy.exe": "msedge.exe"}.get(name, name)
                     expected = {name}
     browser_name = Path(browser).name.casefold() if browser else ""
+    # Browsers and Calculator explicitly support additional windows. Other
+    # programs may activate an existing window instead; route that activation
+    # to the invoking dock's monitor while still preferring any new window.
+    require_new = (entry.kind in {"website", "builtin"}
+                   or (entry.kind == "installed" and entry.target.casefold().startswith("microsoft.windowscalculator_")))
     def execute(release):
-        placement = WindowPlacement(source_window, expected, require_new=True) if expected else None
+        placement = WindowPlacement(source_window, expected, require_new=require_new) if expected else None
         if placement:
             placement.window_ready.connect(release)
             placement.finished.connect(release)
@@ -87,8 +92,7 @@ def launch_entry(entry: Entry, source_window: int | None = None, *, on_error=Non
             release()
     # Wait only until a new window has its own HWND before starting the next
     # request for the same browser/calculator. Each observer then owns one HWND.
-    serial_new_windows = bool(expected) and (entry.kind in {"website", "builtin"}
-                          or (entry.kind == "installed" and entry.target.casefold().startswith("microsoft.windowscalculator_")))
+    serial_new_windows = bool(expected) and require_new
     if serial_new_windows:
         key = ("calculator",) if entry.kind != "website" else tuple(sorted(expected))
         _enqueue_launch(key, execute, on_error)

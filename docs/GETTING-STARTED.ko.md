@@ -4,8 +4,8 @@
 
 ## 설치 파일 받기
 
-[0.1.0 미리보기 릴리스](https://github.com/wclee-k/Edge-Icon-Controller/releases/tag/v0.1.0)를 여세요.
-**Assets**에서 `Edge-Icon-Controller-Setup-0.1.0.exe`를 받으면 됩니다.
+[0.1.1 미리보기 릴리스](https://github.com/wclee-k/Edge-Icon-Controller/releases/tag/v0.1.1)를 여세요.
+**Assets**에서 `Edge-Icon-Controller-Setup-0.1.1.exe`를 받으면 됩니다.
 `Source code (zip)`은 개발용 소스이며 설치 파일이 아닙니다.
 포터블 ZIP, 한글 PDF 설명서와 `SHA256SUMS.txt`도 함께 제공합니다.
 영문 설명서는 저장소의 [USER-GUIDE.en.md](USER-GUIDE.en.md)에서 볼 수 있습니다.

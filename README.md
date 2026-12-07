@@ -8,9 +8,9 @@ Created by [wclee-k](https://github.com/wclee-k) · Independent Developer · MIT
 
 [한국어](README.ko.md) · [English user guide](docs/USER-GUIDE.en.md) · [한글 사용설명서](docs/USER-GUIDE.ko.md)
 
-[Download the Windows installer](https://github.com/wclee-k/Edge-Icon-Controller/releases/tag/v0.1.0) · [Installation and first settings](docs/GETTING-STARTED.en.md)
+[Download the Windows installer](https://github.com/wclee-k/Edge-Icon-Controller/releases/tag/v0.1.1) · [Installation and first settings](docs/GETTING-STARTED.en.md)
 
-Version 0.1.0 is a **preview for notebook testing**. Desktop validation is complete; notebook and external-monitor reconnection tests are pending.
+Version 0.1.1 is a **preview for notebook testing**. Desktop validation is complete; notebook and external-monitor reconnection tests are pending.
 
 소스와 다운로드는 누구나 이용할 수 있습니다. 노트북 실기 검증은 진행 예정이며, 현재 프로그램 조작 항목은 한글입니다.
 
@@ -24,7 +24,7 @@ Version 0.1.0 is a **preview for notebook testing**. Desktop validation is compl
 | 4 | Scroll the wheel to rotate the dial; press Esc to hide it. | 마우스 휠로 다이얼을 돌리고 Esc로 닫으세요. |
 | 5 | Drag desktop shortcuts onto the dock, or use the gear → **바로가기 → 추가 / 설치된 앱**. | 바탕화면 아이콘을 끌어 넣거나 톱니바퀴 → **바로가기 → 추가 / 설치된 앱**을 사용하세요. |
 
-[한국어 PDF 설명서 / Korean PDF manual](https://github.com/wclee-k/Edge-Icon-Controller/releases/download/v0.1.0/Edge-Icon-Controller-User-Guide.ko.pdf) · [English manual](docs/USER-GUIDE.en.md) · [한글 전체 설명](docs/USER-GUIDE.ko.md)
+[한국어 PDF 설명서 / Korean PDF manual](https://github.com/wclee-k/Edge-Icon-Controller/releases/download/v0.1.1/Edge-Icon-Controller-User-Guide.ko.pdf) · [English manual](docs/USER-GUIDE.en.md) · [한글 전체 설명](docs/USER-GUIDE.ko.md)
 
 ![Actual hollow dial, the default mode](docs/dial.png)
 ![Optional bar mode](docs/sidebar.png)
@@ -47,7 +47,7 @@ Click-to-open remains the default, and Esc waits for the pointer to leave before
 
 ## Install and use
 
-Run `Edge-Icon-Controller-Setup-0.1.0.exe`. Open **Start → Edge Icon Controller**. The installer creates a Start-menu
+Run `Edge-Icon-Controller-Setup-0.1.1.exe`. Open **Start → Edge Icon Controller**. The installer creates a Start-menu
 shortcut by default; select the optional desktop shortcut during setup if desired. It installs per user and does not enable login startup automatically.
 The portable ZIP is another option: extract the entire folder and keep `_internal` beside `EdgeIconController.exe`.
 
@@ -71,8 +71,9 @@ changes, reconnection and newly connected screens keep using the shared values.
 Websites always request separate browser windows on the clicked dock's monitor, so YouTube and
 YouTube Music do not share a window. Calculator also opens additional windows. Existing windows
 are left in place. Each new window has its own placement observer; rapid requests for the same
-browser wait only until the preceding window has an identity. Other applications may enforce
-their own single-instance or window-management policies.
+browser wait only until the preceding window has an identity. When a native app such as Gemini
+activates an existing window, that window follows the clicked dock's monitor. Apps that create
+additional windows keep that behavior. Elevated or full-screen apps may control their own placement.
 
 ## Development
 
@@ -95,7 +96,7 @@ Qt libraries remain replaceable in the folder distribution.
 
 Source, tests, screenshots and English/Korean guides are published under MIT.
 Installer, portable ZIP, Korean PDF manual and SHA-256 checksums are provided as
-[release assets](https://github.com/wclee-k/Edge-Icon-Controller/releases/tag/v0.1.0).
+[release assets](https://github.com/wclee-k/Edge-Icon-Controller/releases/tag/v0.1.1).
 Personal settings, icon caches and local development artifacts are excluded.
 See the [desktop verification](docs/VERIFICATION.md) and [notebook test handoff](docs/CODEX-N-HANDOFF.en.md) for the tested scope and remaining checks.
 

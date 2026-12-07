@@ -4,8 +4,8 @@
 
 ## Download the right file
 
-Open the [0.1.0 preview release](https://github.com/wclee-k/Edge-Icon-Controller/releases/tag/v0.1.0).
-Under **Assets**, download `Edge-Icon-Controller-Setup-0.1.0.exe` for installation.
+Open the [0.1.1 preview release](https://github.com/wclee-k/Edge-Icon-Controller/releases/tag/v0.1.1).
+Under **Assets**, download `Edge-Icon-Controller-Setup-0.1.1.exe` for installation.
 `Source code (zip)` contains source files; it is not the installer.
 The release also includes a portable ZIP, a Korean PDF manual and `SHA256SUMS.txt`.
 An English manual is available in this repository as [USER-GUIDE.en.md](USER-GUIDE.en.md).

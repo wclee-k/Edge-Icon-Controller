@@ -80,7 +80,8 @@ Reconnection, new screens and primary-monitor changes continue using the shared 
 Vertical position uses a proportion of each monitor's working area.
 Websites request separate browser windows on the source dock's monitor. YouTube and YouTube Music
 open independently, and Calculator can open additional windows too. Existing windows remain in place.
-Other programs may enforce a single instance or control their own placement, especially when elevated or full-screen.
+If a native app such as Gemini activates its existing window, the dock moves that window to the invoking monitor.
+Applications that open additional windows retain that behavior. Elevated or full-screen apps may control their own placement.
 
 ## Troubleshooting and removal
 
